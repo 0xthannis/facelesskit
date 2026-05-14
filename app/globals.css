@@ -1,0 +1,181 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* --------------------------------------------------------------------------
+ * Variables couleur & "design tokens" du thème Faceless Luxury
+ * -------------------------------------------------------------------------- */
+:root {
+  color-scheme: dark;
+  --bg:         #04060a;
+  --bg-soft:    #07090f;
+  --fg:         #ecf0ee;
+  --fg-soft:    #9aa2b1;
+  --money:      #00e25a;
+  --money-soft: #0afb66;
+  --gold:       #e9c24a;
+  --border:     rgba(255,255,255,0.08);
+}
+
+html {
+  overflow-x: clip;
+}
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+  padding-left: env(safe-area-inset-left, 0);
+  padding-right: env(safe-area-inset-right, 0);
+}
+
+/* Sélection cohérente avec la palette money */
+::selection {
+  background: rgba(0, 226, 90, 0.4);
+  color: #ffffff;
+}
+
+/* --------------------------------------------------------------------------
+ * Utility classes custom
+ * -------------------------------------------------------------------------- */
+@layer components {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  /* Glass card "faceless luxury" */
+  .glass {
+    background:
+      linear-gradient(180deg, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0.005)) ;
+    border: 1px solid var(--border);
+    backdrop-filter: blur(14px) saturate(150%);
+    -webkit-backdrop-filter: blur(14px) saturate(150%);
+  }
+
+  /* Bouton CTA premium avec halo money */
+  .btn-money {
+    @apply relative inline-flex items-center justify-center gap-2
+           rounded-full font-semibold tracking-wide
+           transition-all duration-300 ease-out;
+    background: linear-gradient(135deg, #0afb66 0%, #00b547 100%);
+    color: #04060a;
+    box-shadow:
+      0 0 0 1px rgba(0, 226, 90, 0.6),
+      0 6px 28px -6px rgba(0, 226, 90, 0.55),
+      0 0 60px -10px rgba(0, 226, 90, 0.45);
+  }
+  .btn-money:hover {
+    transform: translateY(-1px) scale(1.015);
+    box-shadow:
+      0 0 0 1px rgba(0, 226, 90, 0.85),
+      0 12px 50px -6px rgba(0, 226, 90, 0.85),
+      0 0 100px -10px rgba(0, 226, 90, 0.65);
+  }
+
+  /* Bouton "ghost" or — accent secondaire */
+  .btn-gold {
+    @apply relative inline-flex items-center justify-center gap-2
+           rounded-full font-medium tracking-wide
+           border border-transparent
+           transition-all duration-300;
+    background: rgba(233, 194, 74, 0.06);
+    color: #f6d86a;
+    border-color: rgba(233, 194, 74, 0.25);
+  }
+  .btn-gold:hover {
+    background: rgba(233, 194, 74, 0.12);
+    border-color: rgba(233, 194, 74, 0.55);
+    box-shadow: 0 10px 40px -10px rgba(233, 194, 74, 0.45);
+  }
+
+  /* Bordure dégradée animée */
+  .gradient-border {
+    position: relative;
+    isolation: isolate;
+  }
+  .gradient-border::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    padding: 1px;
+    border-radius: inherit;
+    background:
+      linear-gradient(135deg, rgba(0, 226, 90, 0.6), rgba(233, 194, 74, 0.45) 50%, rgba(255, 255, 255, 0.06) 100%);
+    -webkit-mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+            mask-composite: exclude;
+    pointer-events: none;
+    z-index: -1;
+  }
+
+  /* Texte dégradé money → gold */
+  .text-gradient {
+    background: linear-gradient(110deg, #ffffff 0%, #d8ffd1 35%, #00e25a 70%, #e9c24a 100%);
+    -webkit-background-clip: text;
+            background-clip: text;
+    color: transparent;
+  }
+
+  /* Shine animé pour héros */
+  .shine-text {
+    background-image: linear-gradient(
+      110deg,
+      #ffffff 0%,
+      #ffffff 35%,
+      #00e25a 50%,
+      #ffffff 65%,
+      #ffffff 100%
+    );
+    background-size: 200% 100%;
+    -webkit-background-clip: text;
+            background-clip: text;
+    color: transparent;
+    @apply animate-shine;
+  }
+}
+
+/* --------------------------------------------------------------------------
+ * Scrollbar custom (très discrète, dark-mode)
+ * -------------------------------------------------------------------------- */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 226, 90, 0.35);
+}
+
+/* --------------------------------------------------------------------------
+ * Accessibilité : focus visible + reduced motion
+ * -------------------------------------------------------------------------- */
+:focus-visible {
+  outline: 2px solid var(--money);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
