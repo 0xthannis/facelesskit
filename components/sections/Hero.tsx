@@ -15,7 +15,7 @@ import { GUMROAD_PRODUCT_URL, PRICE_EUR } from "@/lib/utils";
  */
 export function Hero() {
   return (
-    <section id="top" className="relative overflow-x-clip pb-16 pt-28 sm:pb-20 sm:pt-36 lg:pt-40 lg:pb-28">
+    <section id="top" className="relative overflow-x-clip pb-16 pt-[max(7rem,calc(env(safe-area-inset-top)+6rem))] sm:pb-20 sm:pt-36 lg:pt-40 lg:pb-28">
       {/* Halo radial monétaire derrière le contenu */}
       <div
         aria-hidden

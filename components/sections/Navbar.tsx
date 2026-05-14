@@ -31,22 +31,36 @@ export function Navbar() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  /* Bloque le scroll du body quand le menu mobile est ouvert (évite un fond qui bouge). */
+  useEffect(() => {
+    if (!openMobile) return;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = prev;
+    };
+  }, [openMobile]);
+
   return (
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
-        scrolled ? "py-2" : "py-4"
-      }`}
+        /* Zone encoche / Dynamic Island — la barre ne passe pas sous le statut système */
+        "pt-[max(0.5rem,env(safe-area-inset-top))]"
+      } ${scrolled ? "pb-1.5 sm:pb-2" : "pb-2 sm:pb-3"}`}
     >
-      <div className="container">
+      <div className="container max-w-[100vw] px-3 sm:px-4">
         <nav
-          className={`mx-auto flex min-w-0 items-center justify-between gap-2 rounded-full border px-3 py-2 transition-all duration-300 sm:px-4 sm:py-2.5 ${
+          className={`relative z-50 mx-auto flex min-w-0 max-w-full items-center justify-between gap-2 rounded-2xl border px-2.5 py-2 transition-all duration-300 sm:gap-3 sm:rounded-full sm:px-4 sm:py-2.5 ${
             scrolled
-              ? "border-white/10 bg-ink-900/80 backdrop-blur-xl shadow-card"
-              : "border-white/5 bg-ink-900/40 backdrop-blur-md"
+              ? "border-white/10 bg-ink-900/85 backdrop-blur-xl shadow-card"
+              : "border-white/5 bg-ink-900/50 backdrop-blur-md"
           }`}
         >
           {/* Logo */}
-          <a href="#top" className="group flex min-w-0 max-w-[65%] items-center gap-1.5 sm:max-w-none sm:gap-2">
+          <a
+            href="#top"
+            className="group flex min-w-0 flex-1 items-center gap-1.5 pr-1 sm:max-w-none sm:flex-initial sm:gap-2 sm:pr-0"
+          >
             <span className="relative grid h-8 w-8 shrink-0 place-items-center rounded-full bg-gradient-to-br from-money-400 to-money-700 shadow-glow-money">
               <span className="font-display text-sm font-bold text-ink-950">F</span>
             </span>
@@ -70,7 +84,7 @@ export function Navbar() {
           </ul>
 
           {/* CTA droite */}
-          <div className="flex items-center gap-2">
+          <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
             <ButtonLink
               href={GUMROAD_PRODUCT_URL}
               data-gumroad-single-product="true"
@@ -86,10 +100,11 @@ export function Navbar() {
             <button
               type="button"
               onClick={() => setOpenMobile((v) => !v)}
-              className="grid h-9 w-9 place-items-center rounded-full border border-white/10 bg-white/[0.04] text-white md:hidden"
-              aria-label="Ouvrir le menu"
+              aria-expanded={openMobile}
+              className="grid h-10 w-10 shrink-0 touch-manipulation place-items-center rounded-full border border-white/10 bg-white/[0.06] text-white active:bg-white/10 md:hidden"
+              aria-label={openMobile ? "Fermer le menu" : "Ouvrir le menu"}
             >
-              {openMobile ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
+              {openMobile ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </button>
           </div>
         </nav>
@@ -97,11 +112,24 @@ export function Navbar() {
         {/* Menu mobile */}
         <AnimatePresence>
           {openMobile && (
+            <>
+              <motion.button
+                key="mobile-menu-backdrop"
+                type="button"
+                aria-label="Fermer le menu"
+                className="fixed inset-0 z-40 bg-black/50 backdrop-blur-[2px] md:hidden"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.2 }}
+                onClick={() => setOpenMobile(false)}
+              />
             <motion.div
+              key="mobile-menu-panel"
               initial={{ opacity: 0, y: -8 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -8 }}
-              className="mt-2 rounded-2xl border border-white/10 bg-ink-900/95 p-4 backdrop-blur-xl md:hidden"
+              className="relative z-50 mt-2 max-h-[min(70vh,calc(100dvh-8rem))] overflow-y-auto overscroll-contain rounded-2xl border border-white/10 bg-ink-900/97 p-3 shadow-2xl shadow-black/40 backdrop-blur-xl sm:p-4 md:hidden"
             >
               <ul className="grid gap-1">
                 {LINKS.map((l) => (
@@ -120,12 +148,14 @@ export function Navbar() {
                 href={GUMROAD_PRODUCT_URL}
                 data-gumroad-single-product="true"
                 size="lg"
-                className="mt-3 w-full"
+                className="mt-3 w-full justify-center"
+                onClick={() => setOpenMobile(false)}
               >
                 <ShoppingBag className="h-4 w-4" />
                 Obtenir le Kit · 29 €
               </ButtonLink>
             </motion.div>
+            </>
           )}
         </AnimatePresence>
       </div>

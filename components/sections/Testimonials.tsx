@@ -35,11 +35,12 @@ export function Testimonials() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-80px" }}
               transition={{ duration: 0.5, delay: i * 0.05 }}
-              className={`group relative flex h-full min-w-0 flex-col overflow-hidden rounded-3xl border border-white/10 bg-ink-900/55 p-5 backdrop-blur-xl transition-all hover:-translate-y-1 hover:border-money-500/40 sm:p-6 ${
-                i === 0 ? "lg:row-span-2" : ""
-              }`}
+              className="group relative flex h-full min-w-0 flex-col overflow-hidden rounded-3xl border border-white/10 bg-ink-900/55 p-5 pt-7 backdrop-blur-xl transition-all hover:-translate-y-1 hover:border-money-500/40 sm:p-6 sm:pt-8"
             >
-              <Quote className="absolute -top-3 left-6 h-7 w-7 text-money-500" />
+              <Quote
+                className="pointer-events-none absolute left-4 top-3 h-5 w-5 text-money-500/80 sm:left-5 sm:top-4 sm:h-6 sm:w-6"
+                aria-hidden
+              />
 
               <div className="flex items-center gap-2 text-gold-500">
                 {Array.from({ length: 5 }).map((_, i2) => (
@@ -47,21 +48,21 @@ export function Testimonials() {
                 ))}
               </div>
 
-              <blockquote className="mt-4 text-[15px] leading-relaxed text-white/85">
+              <blockquote className="mt-3 min-w-0 break-words text-pretty text-[15px] leading-relaxed text-white/85 sm:mt-4">
                 {t.text}
               </blockquote>
 
               {/* metric en évidence */}
-              <div className="mt-5 inline-flex w-fit items-center gap-1.5 rounded-full bg-money-500/10 px-3 py-1 text-xs font-semibold text-money-300 ring-1 ring-money-500/30">
-                <TrendingUp className="h-3 w-3" />
-                {t.metric}
+              <div className="mt-5 inline-flex max-w-full items-center gap-1.5 rounded-full bg-money-500/10 px-3 py-1 text-xs font-semibold text-money-300 ring-1 ring-money-500/30">
+                <TrendingUp className="h-3 w-3 shrink-0" />
+                <span className="min-w-0 break-words leading-snug">{t.metric}</span>
               </div>
 
-              <figcaption className="mt-6 flex items-center gap-3 border-t border-white/5 pt-4">
+              <figcaption className="mt-6 flex min-w-0 items-center gap-3 border-t border-white/5 pt-4">
                 <FacelessAvatar variant={t.avatarVariant} size={42} />
-                <div className="min-w-0">
-                  <div className="truncate font-medium text-white">{t.name}</div>
-                  <div className="truncate text-xs text-white/50">
+                <div className="min-w-0 flex-1">
+                  <div className="break-words font-medium text-white">{t.name}</div>
+                  <div className="break-words text-xs leading-snug text-white/50">
                     {t.handle} · {t.job} · {t.city}
                   </div>
                 </div>
